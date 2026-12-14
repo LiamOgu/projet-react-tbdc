@@ -1,9 +1,10 @@
 import { Link, NavLink } from 'react-router';
+import './Navbar.css';
 
 function Navbar() {
   return (
-    <header>
-      <Link to="/">Studio Ghibli</Link>
+    <header className="navbar">
+      <Link to="/" className="navbar-brand">Studio Ghibli</Link>
       <nav aria-label="Navigation principale">
         <ul>
           <li><NavLink to="/" end>Accueil</NavLink></li>

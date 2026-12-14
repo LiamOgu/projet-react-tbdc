@@ -1,111 +1,519 @@
-:root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+@import url('https://fonts.googleapis.com/css2?family=Kaisei+Decol:wght@500;700&family=Zen+Maru+Gothic:wght@400;500;700&display=swap');
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
-
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
+@property --sky-top {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #164a82;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
+@property --sky-high {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #2c6fae;
+}
 
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
+@property --sky-mid {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #5fa0d6;
+}
+
+@property --sky-low {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #a8d2f0;
+}
+
+@property --horizon {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #e6f3f7;
+}
+
+@property --cloud {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #ffffff;
+}
+
+@property --cloud-shade {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #dce9f5;
+}
+
+@property --hill-far {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #9cc47e;
+}
+
+@property --hill-mid {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #6ea653;
+}
+
+@property --hill-near {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #3f7a35;
+}
+
+@property --sun-core {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #fffbe6;
+}
+
+@property --sun-glow {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: rgba(255, 236, 170, 0.55);
+}
+
+@property --ray {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: rgba(255, 244, 214, 0.14);
+}
+
+@property --star {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: rgba(255, 255, 255, 0);
+}
+
+@property --mote {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: rgba(255, 246, 205, 0.85);
+}
+
+:root {
+  --sky-top: #164a82;
+  --sky-high: #2c6fae;
+  --sky-mid: #5fa0d6;
+  --sky-low: #a8d2f0;
+  --horizon: #e6f3f7;
+
+  --cloud: #ffffff;
+  --cloud-shade: #dce9f5;
+
+  --hill-far: #9cc47e;
+  --hill-mid: #6ea653;
+  --hill-near: #3f7a35;
+
+  --sun-core: #fffbe6;
+  --sun-glow: rgba(255, 236, 170, 0.55);
+  --ray: rgba(255, 244, 214, 0.14);
+  --sun-x: 82vw;
+  --sun-y: 24vh;
+  --star: rgba(255, 255, 255, 0);
+  --mote: rgba(255, 246, 205, 0.85);
+
+  --paper: #fffdf7;
+  --paper-warm: #fbf5e6;
+  --ink: #1f2a37;
+  --ink-soft: #4d5b6a;
+  --line: #d6e4ef;
+
+  --sun: #ffd76a;
+  --sun-light: #ffe596;
+  --sun-ink: #3b2a00;
+  --leaf: #e4efd9;
+  --leaf-ink: #2f5a27;
+  --rust: #b04a2c;
+
+  --radius: 16px;
+  --shadow-paper: 0 2px 4px rgba(16, 52, 96, 0.08), 0 14px 32px rgba(16, 52, 96, 0.16);
+  --shadow-paper-up: 0 4px 8px rgba(16, 52, 96, 0.1), 0 22px 44px rgba(16, 52, 96, 0.22);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --display: 'Kaisei Decol', 'Hiragino Mincho ProN', serif;
+  --body: 'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', system-ui, sans-serif;
+
+  font: 17px/1.65 var(--body);
+  color: var(--ink);
+  background: var(--sky-top);
+  scrollbar-color: var(--sky-mid) var(--sky-top);
+  -webkit-font-smoothing: antialiased;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
 body {
   margin: 0;
+  min-height: 100vh;
+  transition-property: --sky-top, --sky-high, --sky-mid, --sky-low, --horizon, --cloud, --cloud-shade, --hill-far, --hill-mid, --hill-near, --sun-core, --sun-glow, --ray, --star, --mote;
+  transition-duration: 1.6s;
+  transition-timing-function: ease;
+}
+
+body:has(.film) {
+  --sky-top: #262b5e;
+  --sky-high: #5b3f86;
+  --sky-mid: #c8637a;
+  --sky-low: #f29e6d;
+  --horizon: #ffd59a;
+  --cloud: #ffe7d1;
+  --cloud-shade: #e9a08f;
+  --hill-far: #8f9d5c;
+  --hill-mid: #5f7f3e;
+  --hill-near: #34562b;
+  --sun-core: #fff1c9;
+  --sun-glow: rgba(255, 170, 90, 0.6);
+  --ray: rgba(255, 200, 140, 0.22);
+  --sun-x: 76vw;
+  --sun-y: 60vh;
+}
+
+body:has(.not-found) {
+  --sky-top: #0a1430;
+  --sky-high: #122452;
+  --sky-mid: #1c3768;
+  --sky-low: #29507f;
+  --horizon: #3a6a8f;
+  --cloud: #3b4f78;
+  --cloud-shade: #2a3a5e;
+  --hill-far: #23474a;
+  --hill-mid: #1a3a3a;
+  --hill-near: #102a28;
+  --sun-core: #f4f0dc;
+  --sun-glow: rgba(220, 230, 255, 0.25);
+  --ray: rgba(255, 255, 255, 0);
+  --sun-x: 84vw;
+  --sun-y: 18vh;
+  --star: rgba(255, 255, 255, 0.9);
+  --mote: rgba(214, 255, 120, 0.95);
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  width: 200vw;
+  height: 100vh;
+  pointer-events: none;
+  background-image:
+    radial-gradient(160px 8px at 10% 11%, color-mix(in srgb, var(--cloud) 70%, transparent) 50%, transparent 72%),
+    radial-gradient(110px 6px at 16% 13%, color-mix(in srgb, var(--cloud) 55%, transparent) 50%, transparent 72%),
+    radial-gradient(200px 9px at 52% 7%, color-mix(in srgb, var(--cloud) 60%, transparent) 50%, transparent 72%),
+    radial-gradient(130px 6px at 57% 9%, color-mix(in srgb, var(--cloud) 50%, transparent) 50%, transparent 72%),
+    radial-gradient(140px 8px at 86% 18%, color-mix(in srgb, var(--cloud) 60%, transparent) 50%, transparent 72%),
+    radial-gradient(1.2px 1.2px at 3% 8%, var(--star) 60%, transparent 100%),
+    radial-gradient(1.7px 1.7px at 9% 22%, var(--star) 60%, transparent 100%),
+    radial-gradient(2.2px 2.2px at 14% 5%, var(--star) 60%, transparent 100%),
+    radial-gradient(1.2px 1.2px at 21% 31%, var(--star) 60%, transparent 100%),
+    radial-gradient(1.7px 1.7px at 27% 14%, var(--star) 60%, transparent 100%),
+    radial-gradient(2.2px 2.2px at 33% 40%, var(--star) 60%, transparent 100%),
+    radial-gradient(1.2px 1.2px at 38% 6%, var(--star) 60%, transparent 100%),
+    radial-gradient(1.7px 1.7px at 44% 25%, var(--star) 60%, transparent 100%),
+    radial-gradient(2.2px 2.2px at 49% 12%, var(--star) 60%, transparent 100%),
+    radial-gradient(1.2px 1.2px at 55% 35%, var(--star) 60%, transparent 100%),
+    radial-gradient(1.7px 1.7px at 61% 4%, var(--star) 60%, transparent 100%),
+    radial-gradient(2.2px 2.2px at 66% 19%, var(--star) 60%, transparent 100%),
+    radial-gradient(1.2px 1.2px at 72% 29%, var(--star) 60%, transparent 100%),
+    radial-gradient(1.7px 1.7px at 78% 9%, var(--star) 60%, transparent 100%),
+    radial-gradient(2.2px 2.2px at 83% 38%, var(--star) 60%, transparent 100%),
+    radial-gradient(1.2px 1.2px at 88% 16%, var(--star) 60%, transparent 100%),
+    radial-gradient(1.7px 1.7px at 93% 27%, var(--star) 60%, transparent 100%),
+    radial-gradient(2.2px 2.2px at 97% 6%, var(--star) 60%, transparent 100%),
+    radial-gradient(1.2px 1.2px at 6% 44%, var(--star) 60%, transparent 100%),
+    radial-gradient(1.7px 1.7px at 24% 48%, var(--star) 60%, transparent 100%),
+    radial-gradient(2.2px 2.2px at 41% 46%, var(--star) 60%, transparent 100%),
+    radial-gradient(1.2px 1.2px at 58% 50%, var(--star) 60%, transparent 100%),
+    radial-gradient(1.7px 1.7px at 75% 47%, var(--star) 60%, transparent 100%),
+    radial-gradient(2.2px 2.2px at 91% 45%, var(--star) 60%, transparent 100%),
+    linear-gradient(
+      180deg,
+      var(--sky-top) 0%,
+      var(--sky-high) 32%,
+      var(--sky-mid) 55%,
+      var(--sky-low) 75%,
+      var(--horizon) 100%
+    );
+  background-size: 100vw 100%;
+  background-repeat: repeat-x;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  left: var(--sun-x);
+  top: var(--sun-y);
+  z-index: 0;
+  width: 170vmax;
+  height: 170vmax;
+  translate: -50% -50%;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at center, var(--sun-core) 0 36px, var(--sun-glow) 46px, transparent 260px),
+    repeating-conic-gradient(var(--ray) 0deg 4deg, transparent 4deg 13deg);
+  mask-image: radial-gradient(circle closest-side, #000 0 5%, rgba(0, 0, 0, 0.35) 25%, transparent 62%);
+  transition: left 1.6s var(--ease-out), top 1.6s var(--ease-out);
 }
 
 #root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+}
+
+#root::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  transform-origin: 100% 100%;
+  background-image:
+    radial-gradient(120px 105px at 72% 60%, var(--cloud) 62%, transparent 66%),
+    radial-gradient(80px 70px at calc(72% + 30px) calc(60% - 80px), var(--cloud) 62%, transparent 66%),
+    radial-gradient(62px 56px at calc(72% - 55px) calc(60% - 55px), var(--cloud) 62%, transparent 66%),
+    radial-gradient(92px 78px at calc(72% - 125px) calc(60% + 10px), var(--cloud) 62%, transparent 66%),
+    radial-gradient(104px 86px at calc(72% + 130px) calc(60% + 8px), var(--cloud) 62%, transparent 66%),
+    radial-gradient(100px 60px at calc(72% - 60px) calc(60% + 40px), var(--cloud) 62%, transparent 66%),
+    radial-gradient(110px 64px at calc(72% + 70px) calc(60% + 38px), var(--cloud) 62%, transparent 66%),
+    radial-gradient(80px 70px at calc(72% + 38px) calc(60% - 66px), var(--cloud-shade) 62%, transparent 66%),
+    radial-gradient(62px 56px at calc(72% - 47px) calc(60% - 41px), var(--cloud-shade) 62%, transparent 66%),
+    radial-gradient(92px 78px at calc(72% - 117px) calc(60% + 24px), var(--cloud-shade) 62%, transparent 66%),
+    radial-gradient(104px 86px at calc(72% + 138px) calc(60% + 22px), var(--cloud-shade) 62%, transparent 66%),
+    radial-gradient(100px 60px at calc(72% - 52px) calc(60% + 54px), var(--cloud-shade) 62%, transparent 66%),
+    radial-gradient(110px 64px at calc(72% + 78px) calc(60% + 52px), var(--cloud-shade) 62%, transparent 66%),
+    radial-gradient(300px 46px at 72% calc(60% + 70px), var(--cloud-shade) 60%, transparent 66%),
+    radial-gradient(72px 62px at 94% 70%, var(--cloud) 62%, transparent 66%),
+    radial-gradient(54px 46px at calc(94% - 62px) calc(70% + 10px), var(--cloud) 62%, transparent 66%),
+    radial-gradient(60px 50px at calc(94% + 66px) calc(70% + 8px), var(--cloud) 62%, transparent 66%),
+    radial-gradient(48px 42px at calc(94% + 12px) calc(70% - 46px), var(--cloud) 62%, transparent 66%),
+    radial-gradient(54px 46px at calc(94% - 54px) calc(70% + 24px), var(--cloud-shade) 62%, transparent 66%),
+    radial-gradient(60px 50px at calc(94% + 74px) calc(70% + 22px), var(--cloud-shade) 62%, transparent 66%),
+    radial-gradient(48px 42px at calc(94% + 20px) calc(70% - 32px), var(--cloud-shade) 62%, transparent 66%),
+    radial-gradient(170px 28px at 94% calc(70% + 42px), var(--cloud-shade) 60%, transparent 66%),
+    radial-gradient(58px 46px at 48% 75%, var(--cloud) 62%, transparent 66%),
+    radial-gradient(42px 34px at calc(48% - 52px) calc(75% + 8px), var(--cloud) 62%, transparent 66%),
+    radial-gradient(48px 38px at calc(48% + 50px) calc(75% + 6px), var(--cloud) 62%, transparent 66%),
+    radial-gradient(42px 34px at calc(48% - 44px) calc(75% + 22px), var(--cloud-shade) 62%, transparent 66%),
+    radial-gradient(48px 38px at calc(48% + 58px) calc(75% + 20px), var(--cloud-shade) 62%, transparent 66%),
+    radial-gradient(130px 20px at 48% calc(75% + 32px), var(--cloud-shade) 60%, transparent 66%);
+}
+
+main::before {
+  content: '';
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: -1;
+  height: 26vh;
+  pointer-events: none;
+  background-image:
+    radial-gradient(ellipse 95% 48% at 62% 100%, var(--hill-near) 99%, transparent 100%),
+    radial-gradient(ellipse 60% 85% at 12% 100%, var(--hill-mid) 99%, transparent 100%),
+    radial-gradient(ellipse 55% 70% at 88% 100%, var(--hill-mid) 99%, transparent 100%),
+    radial-gradient(ellipse 50% 95% at 42% 100%, var(--hill-far) 99%, transparent 100%);
+}
+
+#root::after {
+  content: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: -1;
+  height: calc(100vh + 420px);
+  pointer-events: none;
+  background-image:
+    radial-gradient(4px 4px at 30px 60px, var(--mote) 30%, transparent 100%),
+    radial-gradient(3px 3px at 190px 150px, var(--mote) 30%, transparent 100%),
+    radial-gradient(5px 5px at 110px 290px, var(--mote) 30%, transparent 100%),
+    radial-gradient(3px 3px at 260px 380px, var(--mote) 30%, transparent 100%),
+    radial-gradient(4px 4px at 70px 200px, var(--mote) 30%, transparent 100%),
+    radial-gradient(3px 3px at 150px 30px, var(--mote) 30%, transparent 100%),
+    radial-gradient(5px 5px at 200px 330px, var(--mote) 30%, transparent 100%);
+  background-size: 320px 420px, 320px 420px, 320px 420px, 230px 420px, 230px 420px, 230px 420px, 230px 420px;
+}
+
+body:has(.home) #root::after,
+body:has(.not-found) #root::after {
+  content: '';
 }
 
 h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
+h2,
+h3 {
+  font-family: var(--display);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  text-wrap: balance;
 }
 
 h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  margin: 0 0 1.25rem;
 }
+
 h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
+  font-size: 1.35rem;
+  margin: 0 0 0.75rem;
+}
+
+main > h1 {
+  color: #fff;
+  text-shadow: 0 2px 18px rgba(8, 36, 72, 0.5);
+}
+
+a {
+  color: var(--sky-high);
+  text-underline-offset: 0.2em;
+}
+
+::selection {
+  background: var(--sun);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--sky-high);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+main {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 26vh;
+}
+
+@keyframes drift {
+  to {
+    transform: translateX(-100vw);
   }
 }
-p {
-  margin: 0;
+
+@keyframes sway {
+  to {
+    translate: -5vw 0;
+  }
 }
 
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
+@keyframes turn {
+  to {
+    rotate: 360deg;
+  }
 }
 
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+@keyframes float-up {
+  to {
+    transform: translateY(-420px);
+  }
+}
+
+@keyframes twinkle {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@keyframes cloud-rise {
+  to {
+    transform: translateY(-22vh);
+  }
+}
+
+@keyframes sky-rise {
+  to {
+    translate: 0 -6vh;
+  }
+}
+
+@keyframes mist-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+    filter: blur(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body::before {
+    animation: drift 320s linear infinite;
+  }
+
+  #root::before {
+    animation: sway 38s ease-in-out infinite alternate;
+  }
+
+  body::after {
+    animation: turn 400s linear infinite;
+  }
+
+  #root::after {
+    animation:
+      float-up 26s linear infinite,
+      twinkle 3.2s ease-in-out infinite;
+  }
+
+  main > h1 {
+    animation: mist-in 900ms var(--ease-out) both;
+  }
+}
+
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    body::before {
+      animation:
+        drift 320s linear infinite,
+        sky-rise linear both;
+      animation-timeline: auto, scroll(root);
+    }
+
+    #root::before {
+      animation:
+        sway 38s ease-in-out infinite alternate,
+        cloud-rise linear both;
+      animation-timeline: auto, scroll(root);
+    }
+  }
+}
+
+@media (max-width: 720px) {
+  :root {
+    font-size: 16px;
+  }
+
+  #root::before {
+    scale: 0.6;
+  }
+
+  main::before {
+    height: 18vh;
+  }
+
+  body {
+    --sun-x: 80vw;
+  }
+
+  body:has(.film) {
+    --sun-y: 70vh;
+  }
 }

@@ -1,0 +1,219 @@
+.button {
+  display: inline-block;
+  padding: 0.85rem 1.7rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--sun);
+  color: var(--sun-ink);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 6px 18px rgba(8, 36, 72, 0.28);
+  cursor: pointer;
+  transition: background-color 200ms ease, box-shadow 300ms var(--ease-out);
+}
+
+.button:hover {
+  background: var(--sun-light);
+  box-shadow: 0 10px 28px rgba(8, 36, 72, 0.36);
+}
+
+.button:focus-visible {
+  outline-color: #fff;
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1.5rem;
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.back::before {
+  content: '';
+  width: 0.55em;
+  height: 0.55em;
+  border-left: 2.5px solid currentColor;
+  border-bottom: 2.5px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 300ms var(--ease-out);
+}
+
+.back:hover {
+  color: var(--sun);
+}
+
+.back:hover::before {
+  transform: translateX(-4px) rotate(45deg);
+}
+
+.back:focus-visible {
+  outline-color: var(--sun);
+}
+
+.loader,
+.empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  width: fit-content;
+  margin: 3rem auto;
+  padding: 0.8rem 1.6rem;
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink-soft);
+  font-weight: 500;
+  box-shadow: var(--shadow-paper);
+}
+
+.loader::before {
+  content: '';
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--sun);
+  box-shadow: 0 0 0 0 rgba(255, 196, 60, 0.6);
+}
+
+.error {
+  max-width: 40rem;
+  margin: 2rem auto;
+  padding: 1.25rem 1.5rem;
+  border: 2px solid var(--rust);
+  border-radius: var(--radius);
+  background: var(--paper);
+  box-shadow: var(--shadow-paper);
+}
+
+.error strong {
+  color: var(--rust);
+}
+
+.error p {
+  margin: 0.35rem 0 0;
+  color: var(--ink-soft);
+}
+
+.home,
+.not-found {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-top: 14vh;
+}
+
+.home h1 {
+  max-width: 13ch;
+  font-size: clamp(2.8rem, 8vw, 5.6rem);
+  letter-spacing: -0.02em;
+}
+
+.home p,
+.not-found p {
+  max-width: 38ch;
+  margin: 0 0 2rem;
+  color: #fff;
+  font-size: 1.3rem;
+  font-weight: 500;
+  text-shadow: 0 1px 10px rgba(8, 36, 72, 0.45);
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  align-items: end;
+  gap: 1rem 1.25rem;
+  margin: 0 0 2rem;
+  padding: 1.25rem 1.5rem;
+  border-radius: var(--radius);
+  background: linear-gradient(160deg, var(--paper), var(--paper-warm));
+  box-shadow: var(--shadow-paper);
+}
+
+.filters > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.filters label {
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.filters input,
+.filters select {
+  min-width: 0;
+  height: 2.75rem;
+  padding: 0 0.9rem;
+  border: 1.5px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  caret-color: var(--sky-high);
+  transition: border-color 200ms ease, box-shadow 200ms ease;
+}
+
+.filters input:hover,
+.filters select:hover {
+  border-color: var(--sky-mid);
+}
+
+.filters input:focus,
+.filters select:focus {
+  outline: none;
+  border-color: var(--sky-high);
+  box-shadow: 0 0 0 4px rgba(44, 111, 174, 0.22);
+}
+
+@keyframes sun-pulse {
+  to {
+    box-shadow: 0 0 0 12px rgba(255, 196, 60, 0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .loader::before {
+    animation: sun-pulse 1.4s ease-out infinite;
+  }
+
+  .home > *,
+  .not-found > * {
+    animation: mist-in 1000ms var(--ease-out) both;
+  }
+
+  .home > :nth-child(2),
+  .not-found > :nth-child(2) {
+    animation-delay: 180ms;
+  }
+
+  .home > :nth-child(3),
+  .not-found > :nth-child(3) {
+    animation-delay: 360ms;
+  }
+
+  .filters {
+    animation: mist-in 700ms var(--ease-out) 100ms both;
+  }
+}
+
+@media (max-width: 720px) {
+  .filters {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .filters > div:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .home,
+  .not-found {
+    padding-top: 8vh;
+  }
+}

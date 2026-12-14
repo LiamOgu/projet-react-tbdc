@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router';
 import Loader from '../../components/Loader';
 import ErrorMessage from '../../components/ErrorMessage';
 import NotFoundPage from '../NotFoundPage';
+import './PersonnagePage.css';
 import { fetchPerson, fetchFilm } from '../../ghibli-api';
 
 function PersonnagePage() {
@@ -47,7 +48,7 @@ function PersonnagePage() {
 
   return (
     <main>
-      <Link to="/catalogue">Retour au catalogue</Link>
+      <Link to="/catalogue" className="back">Retour au catalogue</Link>
       {isLoading ? (
         <Loader message="Chargement du personnage..." />
       ) : error ? (
@@ -61,10 +62,10 @@ function PersonnagePage() {
 
 function PersonnageDetails({ personnage, films }) {
   return (
-    <article>
+    <article className="personnage">
       <h1>{personnage.name}</h1>
 
-      <dl>
+      <dl className="facts">
         <dt>Genre</dt>
         <dd>{personnage.gender}</dd>
 
@@ -79,7 +80,7 @@ function PersonnageDetails({ personnage, films }) {
       </dl>
 
       <h2>Films</h2>
-      <ul>
+      <ul className="chips">
         {films.map((f) => (
           <li key={f.id}>
             <Link to={`/catalogue/${f.id}`}>{f.title}</Link>

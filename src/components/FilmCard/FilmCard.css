@@ -1,0 +1,124 @@
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--paper);
+  box-shadow: var(--shadow-paper);
+  transition: box-shadow 500ms var(--ease-out);
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 35%,
+    rgba(255, 246, 214, 0.45) 48%,
+    transparent 60%
+  );
+  background-size: 260% 100%;
+  background-position: 120% 0;
+  opacity: 0;
+  transition: opacity 300ms ease;
+}
+
+.card img {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  background: var(--sky-low);
+  transition: transform 900ms var(--ease-out), filter 600ms ease;
+}
+
+.card:hover,
+.card:focus-within {
+  box-shadow: var(--shadow-paper-up);
+}
+
+.card:hover img,
+.card:focus-within img {
+  filter: saturate(1.12);
+}
+
+.card-body {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 1rem 1.1rem 1.15rem;
+  background: var(--paper);
+}
+
+.card h2 {
+  margin: 0;
+  font-size: 1.12rem;
+}
+
+.card h2 a {
+  color: var(--ink);
+  text-decoration: none;
+  transition: color 200ms ease;
+}
+
+.card h2 a:hover {
+  color: var(--sky-high);
+}
+
+.card h2 a:focus-visible {
+  outline: none;
+}
+
+.card:has(a:focus-visible) {
+  outline: 3px solid var(--sun);
+  outline-offset: 4px;
+}
+
+.card h2 a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+}
+
+.card p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.9rem;
+}
+
+.card .score {
+  align-self: flex-start;
+  margin-top: auto;
+  padding: 0.15rem 0.7rem;
+  border-radius: 999px;
+  background: var(--sun);
+  color: var(--sun-ink);
+  font-size: 0.8rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes glint {
+  to {
+    background-position: -40% 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .card:hover img,
+  .card:focus-within img {
+    transform: scale(1.06);
+  }
+
+  .card:hover::before {
+    opacity: 1;
+    animation: glint 1100ms var(--ease-out) both;
+  }
+}

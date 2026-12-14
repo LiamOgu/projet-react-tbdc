@@ -1,0 +1,17 @@
+.personnage {
+  max-width: 44rem;
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  border-radius: 22px;
+  background: linear-gradient(165deg, var(--paper) 40%, var(--paper-warm));
+  box-shadow: var(--shadow-paper-up);
+}
+
+.personnage h2 {
+  margin-top: 2.25rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .personnage {
+    animation: mist-in 800ms var(--ease-out) both;
+  }
+}
