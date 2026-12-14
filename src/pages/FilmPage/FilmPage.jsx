@@ -91,7 +91,9 @@ function FilmDetails({ film, personnages, lieux }) {
       ) : (
         <ul>
           {personnages.map((p) => (
-            <li key={p.id}>{p.name}</li>
+            <li key={p.id}>
+              <Link to={`/personnages/${p.id}`}>{p.name}</Link>
+            </li>
           ))}
         </ul>
       )}

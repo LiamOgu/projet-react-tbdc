@@ -21,3 +21,8 @@ export async function fetchLocations() {
   const response = await api.get('/locations');
   return response.data;
 }
+
+export async function fetchPerson(id) {
+  const response = await api.get(`/people/${id}`);
+  return response.data;
+}

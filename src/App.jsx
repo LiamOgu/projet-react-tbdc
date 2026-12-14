@@ -5,6 +5,7 @@ import Navbar from './components/Navbar/Navbar';
 import HomePage from './pages/HomePage';
 import CataloguePage from './pages/CataloguePage';
 import FilmPage from './pages/FilmPage/FilmPage';
+import PersonnagePage from './pages/PersonnagePage/PersonnagePage';
 import NotFoundPage from './pages/NotFoundPage';
 import { fetchFilms } from './ghibli-api';
 
@@ -75,6 +76,7 @@ function App() {
           } />
           <Route path=":id" element={<FilmPage />} />
         </Route>
+        <Route path="/personnages/:id" element={<PersonnagePage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </>
