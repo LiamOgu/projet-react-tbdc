@@ -2,6 +2,8 @@
 
 Catalogue des films du Studio Ghibli, avec leurs personnages et leurs lieux, fait avec l'API [Ghibli API](https://ghibliapi.vercel.app/).
 
+Site en ligne : https://liamogu.github.io/projet-react-tbdc/
+
 ## Technos
 
 - React 19 avec Vite
@@ -15,7 +17,7 @@ npm install
 npm run dev
 ```
 
-Puis ouvrir http://localhost:5173/
+Puis ouvrir http://localhost:5173/projet-react-tbdc/
 
 ## Pages
 
